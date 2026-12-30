@@ -7,12 +7,12 @@ An adjustable timber room for Blender, with limewashed board walls, a worn floor
 - **Any size:** boards, beams and nails are added or taken away as the room grows or shrinks, not stretched
 - **About 1,100 separate pieces:** move, hide or replace any of them
 - **Made for filming:** hide any wall, the floor or the ceiling as one collection
-- **Three detail levels:** for 4K close-ups, normal shots and backgrounds
+- **Three detail levels:** for 4K close-ups, normal shots and backgrounds, built when you need them
 - **CC0:** free for anything, with no credit needed
 
 ## Quick start
 
-Some parts come from other repositories, so those folders have to sit beside this one. This gets everything, at the right versions:
+The parts and materials come from other repositories, so those folders have to sit beside this one. This gets everything, at the right versions:
 
 ```
 git clone https://github.com/StoryUniverseStudio/asset-format
@@ -20,14 +20,7 @@ git clone https://github.com/StoryUniverseStudio/timber-room
 python3 asset-format/asset_tool.py fetch timber-room
 ```
 
-Then append the collection **Timber room** from the file you need:
-
-| File | For | Faces |
-|---|---|---|
-| `Timber room - Hero.blend` | Close-ups | 56,420,681 |
-| `Timber room - Standard.blend` | Normal shots | 9,278,376 |
-| `Timber room - Background.blend` | Filling a scene | 58,095 |
-| `Timber room.blend` | Changing its size and shape | |
+Then link or append the **Timber room** collection from `Timber room.blend`. It has no scripts inside.
 
 Move or turn it with the empty called **Timber room**. Made and tested in Blender 5.3. Older versions haven't been tested.
 
@@ -51,7 +44,7 @@ Open `Timber room.blend`, select the empty called **Timber room**, and find thes
 
 **To film inside,** hide a collection, such as **Timber room, back wall**.
 
-**What it doesn't have:** a roof. The outside is boarded, but the top is only the attic floor. The fireplace's size is fixed too, unless you rebuild it.
+**What it doesn't have:** a roof. The outside is boarded, but the top is only the attic floor. The fireplace's size is fixed too.
 
 The design is original, based on plain American buildings of about 1800. It isn't a copy of a real one, and the sizes are estimates.
 
@@ -74,20 +67,28 @@ The design is original, based on plain American buildings of about 1800. It isn'
 | Nails | [Metal fastener](https://github.com/StoryUniverseStudio/metal-fastener), [Forged iron](https://github.com/StoryUniverseStudio/forged-iron) |
 | Wood and paint | [Limewash](https://github.com/StoryUniverseStudio/limewash), [Aged pine](https://github.com/StoryUniverseStudio/wood-pine-aged), [Oak wood](https://github.com/StoryUniverseStudio/wood-oak) |
 
-## Getting the big files
-
-`Timber room - Hero.blend` (480 MB) and `Timber room - Standard.blend` (113 MB) are attached to the [release](https://github.com/StoryUniverseStudio/timber-room/releases), and don't come with a clone. Either:
-
-- **Use the tool:** put [Asset format](https://github.com/StoryUniverseStudio/asset-format) beside this folder and run `python3 asset-format/asset_tool.py fetch timber-room`. It downloads them and checks them.
-- **Or by hand:** download from the release, change the dots in the name back to spaces (`Timber room - Hero.blend`), and put them in this folder.
-
 ## Rebuilding it
 
-`python3 asset-format/asset_tool.py fetch timber-room --build` gets everything needed, using [Asset format](https://github.com/StoryUniverseStudio/asset-format). Then, from this folder, run:
+You only need this if you change the design. It's described in one file, `Timber room.json`, which lists the settings, the parts and where each piece goes. There are no scripts here. The shared compiler in [asset-format](https://github.com/StoryUniverseStudio/asset-format) builds the Blender files from it:
 
 ```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
+python3 asset-format/asset_tool.py fetch timber-room --build
+blender -b --factory-startup --python-exit-code 1 -P asset-format/compile.py -- "timber-room/Timber room.json" --make adjustable
 ```
+
+## Ready-made versions
+
+These are plain meshes that can't be adjusted, for finished scenes. They aren't stored here. Build one with `--make`, such as `--make "Timber room:Standard"`, or leave out `--make` to build everything.
+
+| Level | For | Faces |
+|---|---|---|
+| Hero | Close-ups | 56,420,681 |
+| Standard | Normal shots | 9,278,376 |
+| Background | Filling a scene | 58,095 |
+
+The Hero room is about 1.8 GB, and building it took 17 GB of memory. The Standard one is about 345 MB. Every board is now made at its true width, where the old ones were stretched slightly to share shapes.
+
+How recipes work is explained in [RECIPES.md](https://github.com/StoryUniverseStudio/asset-format/blob/v1.5.1/RECIPES.md).
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -110,7 +111,7 @@ See [ambientCG's licence page](https://docs.ambientcg.com/license/) for their te
 
 This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https://www.anthropic.com/) (model ID `claude-opus-5-6`) in [Claude Code](https://claude.com/claude-code).
 
-- **What the AI did:** wrote the Blender Python scripts that generate the models and materials, rendered the previews and wrote this readme.
+- **What the AI did:** wrote the recipe, the parts and the program that builds it, rendered the previews and wrote this readme.
 - **What a person did:** directed the work, set the quality target and reviewed the results.
 - **What isn't from this process:** the texture images, which are ambientCG's work, as credited above.
 
@@ -120,5 +121,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.0.0:** now built from a recipe, `Timber room.json`, instead of its own scripts. The ready-made files are no longer stored here, because the recipe can build them. The old files and scripts are in version 1.0.1. It looks and works the same
 - **1.0.1:** uses version 1.0.1 of [Aged pine](https://github.com/StoryUniverseStudio/wood-pine-aged), so cut ends are no longer too yellow. The models are the same
 - **1.0.0:** first version
