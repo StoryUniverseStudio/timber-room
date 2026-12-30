@@ -699,6 +699,17 @@
     "attic3_8": "=attic3_size*8.025644/attic3_n if 8<attic3_n else attic3_size",
     "attic3_9": "=attic3_size*9.079047/attic3_n if 9<attic3_n else attic3_size"
   },
+  "uses": {
+    "forged-iron": "github:StoryUniverseStudio/forged-iron",
+    "limewash": "github:StoryUniverseStudio/limewash",
+    "metal-fastener": "github:StoryUniverseStudio/metal-fastener",
+    "plank-door": "github:StoryUniverseStudio/plank-door",
+    "sash-window": "github:StoryUniverseStudio/sash-window",
+    "stone-fireplace": "github:StoryUniverseStudio/stone-fireplace",
+    "wood-oak": "github:StoryUniverseStudio/wood-oak",
+    "wood-pine-aged": "github:StoryUniverseStudio/wood-pine-aged",
+    "wooden-board": "github:StoryUniverseStudio/wooden-board"
+  },
   "parts": {"Wooden board": "wooden-board/Wooden board", "Metal fastener": "metal-fastener/Metal fastener"},
   "materials": {
     "Limewashed pine": "limewash/Limewash",

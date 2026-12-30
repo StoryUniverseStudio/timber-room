@@ -18,7 +18,7 @@ An adjustable timber room for Blender, with limewashed board walls, a worn floor
 - **Origin:** the middle of the floor. X is the width and Z is up.
 - **The street wall is at +Y,** and the fireplace is on the left wall, at -X.
 - **Collections:** `Timber room, front wall`, `back wall`, `left wall`, `right wall`, `floor` and `ceiling`, each starting with `Timber room, `. The door and windows are inside the front wall, and the fireplace is inside the left wall.
-- **To open things in a ready-made version,** turn `Timber room, door, leaf` round Z, or move `Timber room, window 1, lower sash` along Z.
+- **To open things in a ready-made version,** turn `Timber room, door, leaf` round Z, or move `Timber room, window 1, lower sash` along Z. The `motion` property on each says how far it can go.
 - **Objects:** `Timber room, <piece>`. For example, `Timber room, wall board 12`, `Timber room, beam 3` and `Timber room, door, latch bar`.
 - **Identical pieces share a mesh** in ready-made versions. Make one single-user before editing it.
 - **UVs:** `UVMap`, where 1 unit is 1 metre.
